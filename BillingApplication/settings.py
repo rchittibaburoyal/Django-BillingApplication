@@ -2,24 +2,30 @@
 Django settings for BillingApplication project.
 """
 
+import os
 from pathlib import Path
 
-# Base directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# ========================
 # SECURITY SETTINGS
-SECRET_KEY = 'django-insecure-change-this-in-production'
+# ========================
 
-DEBUG = True
+SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-dev-key")
+
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
 if DEBUG:
     ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 else:
-    ALLOWED_HOSTS = ['your-app-name.onrender.com']
+    ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
 
 
+# ========================
 # APPLICATIONS
+# ========================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -38,9 +44,13 @@ INSTALLED_APPS = [
 ]
 
 
+# ========================
 # MIDDLEWARE
+# ========================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # For static files in production
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -50,11 +60,17 @@ MIDDLEWARE = [
 ]
 
 
+# ========================
 # URL Configuration
+# ========================
+
 ROOT_URLCONF = 'BillingApplication.urls'
 
 
+# ========================
 # Templates
+# ========================
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -72,11 +88,17 @@ TEMPLATES = [
 ]
 
 
+# ========================
 # WSGI
+# ========================
+
 WSGI_APPLICATION = 'BillingApplication.wsgi.application'
 
 
+# ========================
 # DATABASE
+# ========================
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -85,7 +107,10 @@ DATABASES = {
 }
 
 
+# ========================
 # PASSWORD VALIDATION
+# ========================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -102,21 +127,35 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+# ========================
 # INTERNATIONALIZATION
+# ========================
+
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
 
+# ========================
 # STATIC FILES
-STATIC_URL = 'static/'
+# ========================
+
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+
+# ========================
 # DEFAULT PRIMARY KEY
+# ========================
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
+# ========================
 # CUSTOM USER MODEL
+# ========================
+
 AUTH_USER_MODEL = 'authentication.User'
