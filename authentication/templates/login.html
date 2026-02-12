@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background-color: #1e1e2f;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .form-control {
+            background-color: #2c2c3e;
+            border: none;
+            color: white;
+            border-radius: 12px;
+        }
+
+        .form-control:focus {
+            background-color: #2c2c3e;
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+        }
+
+        .btn-primary {
+            border-radius: 12px;
+            padding: 10px;
+            font-weight: 500;
+        }
+
+        .alert {
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .toggle-password {
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-11 col-sm-8 col-md-6 col-lg-4">
+
+            <div class="card login-card shadow-lg p-4">
+                <h3 class="text-center mb-4">Welcome Back 👋</h3>
+
+                <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger text-center">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               placeholder="Enter your username"
+                               required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3 position-relative">
+                        <label class="form-label">Password</label>
+                        <input type="password"
+                               name="password"
+                               id="password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               required>
+
+                        <span class="toggle-password" onclick="togglePassword()">👁</span>
+                    </div>
+
+                    <!-- Login Button -->
+                    <div class="d-grid mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            Login
+                        </button>
+                    </div>
+
+                    <!-- Signup Link -->
+                    <div class="text-center mt-3">
+                        <small>
+                            Don’t have an account?
+                            <a href="{% url 'signup' %}"
+                               class="fw-bold text-info text-decoration-none">
+                                Create an account
+                            </a>
+                        </small>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const passwordField = document.getElementById("password");
+    passwordField.type =
+        passwordField.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>
