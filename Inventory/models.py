@@ -11,7 +11,7 @@ class Category(models.Model):
 class Product(models.Model):
 
     # category_reference = models.ForeignKey(Category, null=True, on_delete=models.CASCADE)
-    category_reference = models.ForeignKey(Category, null=True, on_delete=models.SET_NULL)
+    category_reference = models.ForeignKey(Category,null=True,blank=True,on_delete=models.SET_NULL,related_name='products')
     product_name = models.CharField(max_length = 200, null=True)
     product_code = models.CharField(max_length = 200, null=True)
     price = models.FloatField(default=0)
