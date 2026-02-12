@@ -49,36 +49,43 @@ def LogoutUser(request):
 
     return redirect('/')
 
-def SignupPage(request):
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.contrib.auth import get_user_model
 
-    context = {
-        "error": ""
-    }
+User = get_user_model()
+
+
+def SignupPage(request):
 
     if request.method == "POST":
 
-        user_check = User.objects.filter(username = request.POST['username'])
+        username = request.POST.get('username')
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        age = request.POST.get('age')
+        role = request.POST.get('role')
 
-        if len(user_check) > 0:
+        # Check if username exists
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "Username already exists!")
+            return redirect('signup')
 
-            context = {
-                "error": "* Username already exists!"
-            }
-            
-            return render(request, 'signup.html', context)
-        else:
+        # Create user
+        new_user = User(
+            username=username,
+            email=email,
+            age=age,
+            role=role
+        )
 
-            new_user = User(username = request.POST['username'], first_name = request.POST['first_name'], last_name = request.POST['last_name'], email = request.POST['email_address'], age = request.POST['age'], role = request.POST['role'])
+        new_user.set_password(password)  # 🔥 password hashing
+        new_user.save()
 
-            new_user.set_password(request.POST['password'])
+        messages.success(request, "Account created successfully!")
+        return redirect('login')
 
-            new_user.save()
-
-            return redirect('/')
-
-    return render(request, 'signup.html', context)
-
-
+    return render(request, 'signup.html')
 
 
 
